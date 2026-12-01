@@ -1,0 +1,117 @@
+{
+  "candidatos": [
+    {
+      "id": 1,
+      "nombre": "Adrián Baile",
+      "foto": "/candidatos/adrian-baile.jpg",
+      "partido": "Frente de Liberación de la Siesta",
+      "propuesta": "Después de comer se acaba la clase: siesta obligatoria y sofás giratorios para todos.",
+      "color": "#E6194B"
+    },
+    {
+      "id": 2,
+      "nombre": "Ainara Uranga",
+      "foto": "/candidatos/ainara-uranga.jpg",
+      "partido": "Mutriku Sin Escalas",
+      "propuesta": "Bus directo Mutriku-Bilbao, sin paradas ni excursiones por todo Bizkaia.",
+      "color": "#3CB44B"
+    },
+    {
+      "id": 3,
+      "nombre": "Andrés Felipe Rincón",
+      "foto": "/candidatos/andres-felipe-rincon.jpg",
+      "partido": "FIFA y Libertad",
+      "propuesta": "FIFA será el único juego de la tienda y el afteroffice un derecho que ninguna pareja podrá vetar.",
+      "color": "#4363D8"
+    },
+    {
+      "id": 4,
+      "nombre": "Boris Medina",
+      "foto": "/candidatos/boris-medina.jpg",
+      "partido": "Escalada Hasta el Último Metro",
+      "propuesta": "Rondas ilimitadas los viernes, vuelta en el último metro y todos los proyectos sobre escalada.",
+      "color": "#F58231"
+    },
+    {
+      "id": 5,
+      "nombre": "Carmen Asensio",
+      "foto": "/candidatos/carmen-asensio.jpg",
+      "partido": "Todavía Me Queda Una Diapositiva",
+      "propuesta": "Ninguna presentación durará menos de 45 minutos. Tengo mucho que contar y vais a escucharlo.",
+      "color": "#911EB4"
+    },
+    {
+      "id": 6,
+      "nombre": "Danel",
+      "foto": "/candidatos/danel.jpg",
+      "partido": "Eusko Terminala",
+      "propuesta": "Boina obligatoria, Windows prohibido y Linux oficial. Las carpetas se crean desde la terminal.",
+      "color": "#42D4F4"
+    },
+    {
+      "id": 7,
+      "nombre": "Eder Gaspar",
+      "foto": "/candidatos/eder-gaspar.jpg",
+      "partido": "Aroma de Victoria",
+      "propuesta": "Colonia de calidad obligatoria y apoyo incondicional al Como FC. Aquí se viene perfumado y con bufanda.",
+      "color": "#F032E6"
+    },
+    {
+      "id": 8,
+      "nombre": "Eneko Córdoba",
+      "foto": "/candidatos/eneko-cordoba.jpg",
+      "partido": "Sudoku por Decreto",
+      "propuesta": "Entre explicación y explicación, sudoku obligatorio. No se avanza hasta completar la cuadrícula.",
+      "color": "#B8CC24"
+    },
+    {
+      "id": 9,
+      "nombre": "Esther Uclés",
+      "foto": "/candidatos/esther-ucles.jpg",
+      "partido": "Aplauso Popular",
+      "propuesta": "Si te levantas, aplaudes. Si te sientas, aplaudes. Ningún movimiento sin su ovación.",
+      "color": "#469990"
+    },
+    {
+      "id": 10,
+      "nombre": "Giovanni Iacovone",
+      "foto": "/candidatos/giovanni-iacovone.jpg",
+      "partido": "Tokens Sin Fronteras",
+      "propuesta": "IA gratuita y tokens ilimitados para todos. Que el único límite sea vuestra imaginación.",
+      "color": "#9A6324"
+    },
+    {
+      "id": 12,
+      "nombre": "Jesus Cabado",
+      "foto": "/candidatos/jesus-cabado.jpg",
+      "partido": "Justificante Democrático",
+      "propuesta": "Entrada y salida flexibles. Los justificantes se negocian y los sobornos se estudian.",
+      "color": "#808000"
+    },
+    {
+      "id": 16,
+      "nombre": "Markel Etxebarria",
+      "foto": "/candidatos/markel-etxebarria.jpg",
+      "partido": "Falange Española de los JSON",
+      "propuesta": "Erradicaremos la IA e impondremos el Ikasbot obligatorio, incluso para los de letras.",
+      "color": "#7B8FA1"
+    },
+    {
+      "id": 17,
+      "nombre": "Ruth Martinez",
+      "foto": "/candidatos/ruth-martinez.jpg",
+      "partido": "Bloque Antivainilla",
+      "propuesta": "Deportación masiva de vainillas.",
+      "color": "#A080C0"
+    },
+    {
+      "id": 18,
+      "nombre": "Xabier Aldana",
+      "foto": "/candidatos/xabier-aldana.jpg",
+      "partido": "Los Verdes del Bizcocho",
+      "propuesta": "Bizcochos veganos y verdes para todos. Ningún descanso sin su porción.",
+      "color": "#2D6A4F"
+    }
+  ],
+  "resultados": []
+}
