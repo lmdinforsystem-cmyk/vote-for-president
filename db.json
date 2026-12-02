@@ -113,5 +113,20 @@
       "color": "#2D6A4F"
     }
   ],
-  "resultados": []
+  "resultados": [
+    {
+      "eleccionId": "prueba",
+      "candidatoId": 1,
+      "puntos": 50,
+      "fecha": "2026-12-02T21:15:31.933Z",
+      "id": 1
+    },
+    {
+      "eleccionId": "prueba",
+      "candidatoId": 2,
+      "puntos": 80,
+      "fecha": "2026-12-02T21:15:31.969Z",
+      "id": 2
+    }
+  ]
 }
