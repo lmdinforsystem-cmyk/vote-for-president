@@ -1,0 +1,55 @@
+.tarjeta-candidato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 3px solid var(--color-candidato);
+  border-radius: 16px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-candidato:hover {
+  transform: translateY(-4px);
+}
+
+/* Versión destacada: más grande y con brillo de su color */
+.tarjeta-candidato.destacado {
+  transform: scale(1.08);
+  box-shadow: 0 0 24px var(--color-candidato);
+}
+
+.tarjeta-foto,
+.tarjeta-iniciales {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 4px solid var(--color-candidato);
+}
+
+.tarjeta-foto {
+  object-fit: cover; /* recorta la foto sin deformarla */
+}
+
+.tarjeta-iniciales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-candidato);
+  color: white;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+.tarjeta-nombre {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.tarjeta-partido {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-candidato);
+}
