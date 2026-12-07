@@ -1,20 +1,50 @@
+/* Base: móvil, dos columnas */
 .lista-candidatos {
-  padding: 2rem;
+  padding: 1rem;
 }
 
 .lista-titulo {
   text-align: center;
-  margin-bottom: 2rem;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
 }
 
-/* Columnas de mínimo 200px, tantas como quepan */
 .lista-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
 }
 
 .lista-vacia {
   text-align: center;
   font-style: italic;
+}
+
+/* Tablet y portátil: tantas columnas como quepan */
+@media (min-width: 768px) {
+  .lista-candidatos {
+    padding: 2rem;
+  }
+
+  .lista-titulo {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .lista-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Proyector: columnas más anchas */
+@media (min-width: 1600px) {
+  .lista-titulo {
+    font-size: 2.5rem;
+  }
+
+  .lista-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+  }
 }

@@ -1,35 +1,34 @@
+/* Base: móvil */
 .tarjeta-candidato {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  padding: 1.25rem;
+  padding: 0.75rem;
   border: 3px solid var(--color-candidato);
   border-radius: 16px;
   text-align: center;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.tarjeta-candidato:hover {
-  transform: translateY(-4px);
-}
-
-/* Versión destacada: más grande y con brillo de su color */
 .tarjeta-candidato.destacado {
-  transform: scale(1.08);
+  transform: scale(1.03);
   box-shadow: 0 0 24px var(--color-candidato);
 }
 
+/* Foto e iniciales: ocupan todo el ancho, formato vertical */
 .tarjeta-foto,
 .tarjeta-iniciales {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  border: 4px solid var(--color-candidato);
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
 }
 
 .tarjeta-foto {
-  object-fit: cover; /* recorta la foto sin deformarla */
+  display: block;
+  object-fit: cover;      /* rellena sin deformar */
+  object-position: top;   /* si recorta, conserva la cara */
+  background: var(--color-candidato);
 }
 
 .tarjeta-iniciales {
@@ -38,18 +37,73 @@
   justify-content: center;
   background: var(--color-candidato);
   color: white;
-  font-size: 2.2rem;
+  font-size: 2.5rem;
   font-weight: bold;
 }
 
 .tarjeta-nombre {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .tarjeta-partido {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-style: italic;
   color: var(--color-candidato);
+}
+
+/* Tarjeta pulsable */
+.tarjeta-candidato.clicable {
+  cursor: pointer;
+}
+
+.tarjeta-candidato.clicable:focus-visible {
+  outline: 3px solid var(--color-candidato);
+  outline-offset: 4px;
+}
+
+/* Efecto al pasar el ratón: solo con ratón */
+@media (hover: hover) {
+  .tarjeta-candidato:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Tablet y portátil */
+@media (min-width: 768px) {
+  .tarjeta-candidato {
+    padding: 1.25rem;
+  }
+
+  .tarjeta-candidato.destacado {
+    transform: scale(1.08);
+  }
+
+  .tarjeta-iniciales {
+    font-size: 3rem;
+  }
+
+  .tarjeta-nombre {
+    font-size: 1.1rem;
+  }
+
+  .tarjeta-partido {
+    font-size: 0.9rem;
+  }
+}
+
+/* Proyector */
+@media (min-width: 1600px) {
+  .tarjeta-iniciales {
+    font-size: 4rem;
+  }
+
+  .tarjeta-nombre {
+    font-size: 1.4rem;
+  }
+
+  .tarjeta-partido {
+    font-size: 1.1rem;
+  }
 }
