@@ -1,12 +1,10 @@
-import { useState } from "react";
 import { configuracionAplausometro } from "../../config/configuracionAplausometro.js";
-import { useAplausometro } from "../../hooks/useAplausometro.js";
 import { Temporizador } from "../Temporizador/Temporizador.jsx";
 import { Medidor } from "../Medidor/Medidor.jsx";
 import "./Aplausometro.css";
 
 
-function Aplausometro() {
+function Aplausometro({ aplausometro, duracionEscuchaSegundos, setDuracionEscuchaSegundos, margenRuido, setMargenRuido }) {
 
     /* DESCRIPCIÓN:
     Conserva los ajustes y muestra la interfaz del aplausómetro.
@@ -21,15 +19,6 @@ function Aplausometro() {
        Las instrucciones permanecen visibles.
     */
 
-    // 1. Configuración
-    const [duracionEscuchaSegundos, setDuracionEscuchaSegundos] = useState(
-        configuracionAplausometro.duracionEscuchaSegundos
-    );
-
-    const [margenRuido, setMargenRuido] = useState(
-        configuracionAplausometro.margenRuido
-    );
-
     // 2. Hook
     const {
         umbralMinimoRMS,
@@ -42,7 +31,7 @@ function Aplausometro() {
         calibrar,
         iniciar,
         restablecerCalibracion,
-    } = useAplausometro();
+    } = aplausometro;
 
     const ocupado = calibrando || escuchando;
 

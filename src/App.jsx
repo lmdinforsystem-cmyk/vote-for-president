@@ -1,17 +1,25 @@
 
 import { useState } from "react";
+
 import { useCandidatos } from "./hooks/useCandidatos";
-import { Aplausometro } from "./aplausometro/components/Aplausometro/Aplausometro.jsx";
+import { useAplausometro } from "./aplausometro/hooks/useAplausometro.js";
+
+import { configuracionAplausometro } from "./aplausometro/config/configuracionAplausometro.js";
 
 import Header from "./components/Header/Header";
 import Inicio from "./components/Inicio/Inicio";
 import ListaCandidatos from "./components/ListaCandidatos/ListaCandidatos";
 import Propuesta from "./components/Propuesta/Propuesta";
+import { Aplausometro } from "./aplausometro/components/Aplausometro/Aplausometro.jsx";
 
 export default function App() {
   const { candidatos, cargando, error } = useCandidatos();
   const [vista, setVista] = useState("inicio");
   const [indice, setIndice] = useState(0);
+
+  const aplausometro = useAplausometro();
+  const [duracionEscuchaSegundos, setDuracionEscuchaSegundos] = useState(configuracionAplausometro.duracionEscuchaSegundos);
+  const [margenRuido, setMargenRuido] = useState(configuracionAplausometro.margenRuido);
 
   if (vista === "aplausometro") {
     return (
@@ -19,7 +27,13 @@ export default function App() {
         <button onClick={() => setVista("inicio")}>
           Volver al inicio
         </button>
-        <Aplausometro />
+        <Aplausometro
+          aplausometro={aplausometro}
+          duracionEscuchaSegundos={duracionEscuchaSegundos}
+          setDuracionEscuchaSegundos={setDuracionEscuchaSegundos}
+          margenRuido={margenRuido}
+          setMargenRuido={setMargenRuido}
+        />
       </main>
     );
   }
