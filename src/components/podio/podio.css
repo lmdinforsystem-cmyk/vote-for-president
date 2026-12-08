@@ -1,0 +1,252 @@
+/* PANTALLA COMPLETA */
+
+body:has(.podio) {
+    margin: 0;
+    display: block;
+    background-color: var(--azul-oscuro);
+}
+
+#root:has(.podio) {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.podio {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    flex: 1;
+    box-sizing: border-box;
+    padding: 40px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    background: radial-gradient(
+        ellipse at center,
+        var(--azul-electrico),
+        var(--azul-medio),
+        var(--azul-oscuro)
+    );
+
+    font-family: var(--fuente-general);
+    text-align: center;
+}
+
+
+/* RAYOS DECORATIVOS DEL FONDO */
+
+.podio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: repeating-conic-gradient(
+        from 0deg at 50% 45%,
+        #ffffff15 0deg 12deg,
+        transparent 12deg 24deg
+    );
+}
+
+
+/* ETIQUETA ELECTORAL */
+
+.podio-etiqueta {
+    padding: 10px 25px;
+
+    background-color: var(--rojo);
+    border: 3px solid var(--blanco);
+    box-shadow: var(--sombra-general);
+
+    color: var(--blanco);
+    font-size: 15px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 3px;
+}
+
+
+/* TITULAR PRINCIPAL */
+
+.podio-titulo {
+    margin: 0;
+
+    font-family: var(--fuente-titulos);
+    font-size: clamp(40px, 7vw, 90px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.05;
+
+    color: var(--amarillo);
+
+    text-shadow:
+        3px 3px 0 var(--rojo),
+        6px 6px 0 var(--negro);
+}
+
+
+/* FOTOGRAFÍA DEL GANADOR */
+
+.podio-imagen {
+    width: clamp(190px, 25vw, 300px);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    background-color: var(--blanco);
+    border: 8px solid var(--amarillo);
+
+    box-shadow:
+        0 0 0 4px var(--negro),
+        10px 10px 0 var(--negro);
+
+    transform: rotate(-2deg);
+}
+
+
+/* NOMBRE DEL PRESIDENTE */
+
+.podio-nombre {
+    margin: 0;
+
+    font-family: var(--fuente-titulos);
+    font-size: clamp(35px, 5vw, 65px);
+    text-transform: uppercase;
+
+    color: var(--blanco);
+    text-shadow: 4px 4px 0 var(--negro);
+}
+
+
+/* PARTIDO POLÍTICO */
+
+.podio-partido {
+    margin: 0;
+
+    color: var(--amarillo);
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+/* PUNTUACIÓN */
+
+.podio-puntuacion {
+    margin: 5px 0;
+    padding: 12px 30px;
+
+    background-color: var(--amarillo);
+    border: var(--borde-general);
+    box-shadow: var(--sombra-general);
+
+    color: var(--negro);
+    font-family: var(--fuente-titulos);
+    font-size: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+
+/* BOTÓN VOLVER AL INICIO */
+
+.podio-boton {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 15px;
+    padding: 18px 25px;
+
+    background: linear-gradient(
+        var(--rojo-claro),
+        var(--rojo),
+        var(--rojo-oscuro)
+    );
+
+    border: var(--borde-general);
+    border-radius: 0;
+    box-shadow: var(--sombra-general);
+
+    color: var(--amarillo);
+    font-family: var(--fuente-titulos);
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 2px 2px 0 var(--negro);
+
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.podio-boton:hover {
+    background: var(--amarillo);
+    color: var(--rojo);
+    text-shadow: none;
+    transform: translate(-3px, -3px);
+}
+
+.podio-boton:active {
+    transform: translate(3px, 3px);
+}
+
+.podio-boton:focus-visible {
+    outline: 4px solid var(--blanco);
+    outline-offset: 5px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .podio {
+        padding: 30px 20px;
+        gap: 15px;
+    }
+
+    .podio-titulo {
+        font-size: 45px;
+    }
+
+    .podio-imagen {
+        width: 200px;
+    }
+
+    .podio-nombre {
+        font-size: 38px;
+    }
+
+    .podio-partido {
+        font-size: 16px;
+    }
+
+    .podio-puntuacion {
+        font-size: 22px;
+    }
+
+    .podio-boton {
+        font-size: 20px;
+    }
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    .podio-boton {
+        transition: none;
+    }
+}
