@@ -1,0 +1,81 @@
+/* Base: móvil */
+.propuesta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.propuesta-aviso {
+  margin: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+.propuesta-eslogan {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--color-candidato);
+}
+
+.propuesta-texto {
+  max-width: 700px;
+  margin: 0;
+  padding: 1rem;
+  border-left: 6px solid var(--color-candidato);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+.propuesta .tarjeta-candidato {
+  width: min(100%, 260px);
+}
+/* Tablet y portátil */
+@media (min-width: 768px) {
+  .propuesta {
+    gap: 2rem;
+    padding: 3rem 1.5rem;
+  }
+
+  .propuesta-aviso {
+    font-size: 1.2rem;
+  }
+
+  .propuesta-eslogan {
+    font-size: 1.8rem;
+  }
+
+  .propuesta-texto {
+    padding: 1.5rem 2rem;
+    font-size: 1.6rem;
+  }
+
+  .propuesta .tarjeta-candidato {
+    width: 300px;
+  }
+}
+
+/* Proyector: que se lea desde el fondo de la clase */
+@media (min-width: 1600px) {
+  .propuesta-aviso {
+    font-size: 1.6rem;
+  }
+
+  .propuesta-eslogan {
+    font-size: 2.6rem;
+  }
+
+  .propuesta-texto {
+    max-width: 1000px;
+    font-size: 2.2rem;
+  }
+  
+  .propuesta .tarjeta-candidato {
+    width: 380px;
+  }
+}
