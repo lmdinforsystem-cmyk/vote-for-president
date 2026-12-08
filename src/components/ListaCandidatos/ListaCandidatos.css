@@ -20,6 +20,14 @@
   font-style: italic;
 }
 
+/* Botón para volver a la lista */
+.lista-volver {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
 /* Tablet y portátil: tantas columnas como quepan */
 @media (min-width: 768px) {
   .lista-candidatos {

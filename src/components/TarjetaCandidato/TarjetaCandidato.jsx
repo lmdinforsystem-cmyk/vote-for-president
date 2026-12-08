@@ -1,9 +1,9 @@
 import { useState } from "react";
 import "./TarjetaCandidato.css";
 
-//saca las iniciales 
+//saca las iniciales
 function obtenerIniciales(nombre) {
-    return nombre
+  return nombre
     .split(" ")
     .slice(0, 2)
     .map((palabra) => palabra[0])
@@ -11,24 +11,18 @@ function obtenerIniciales(nombre) {
     .toUpperCase();
 }
 
-//Props: candidato y destacado
-export default function TarjetaCandidato({ candidato, destacado = false }) {
-// Guarda la ruta de la foto que falló al cargar
+//Props: candidato, destacado y onClick (opcional)
+export default function TarjetaCandidato({ candidato, destacado = false, onClick }) {
+  const [fotoFallida, setFotoFallida] = useState(null);
+  const mostrarFoto = candidato.foto && fotoFallida !== candidato.foto;
 
-const [fotoFallida, setFotoFallida] = useState(null);
-
-
-//Mostramos foto solo si existe y no ha fallado
-const mostrarFoto = candidato.foto && fotoFallida !== candidato.foto;
-
-return (
+  return (
     <article
-    className={`tarjeta-candidato ${destacado ? "destacado" : ""}`}
-    style={{ "--color-candidato": candidato.color}}
+      className={`tarjeta-candidato ${destacado ? "destacado" : ""} ${onClick ? "clicable" : ""}`}
+      style={{ "--color-candidato": candidato.color }}
+      onClick={onClick}
     >
-
-    
-    {mostrarFoto ? (
+      {mostrarFoto ? (
         <img
           className="tarjeta-foto"
           src={candidato.foto}
@@ -43,5 +37,4 @@ return (
       <p className="tarjeta-partido">{candidato.partido}</p>
     </article>
   );
-
 }
