@@ -74,7 +74,7 @@ export default function App() {
         >
           Empezar votaciones
         </button>
-        
+
         <Aplausometro
           aplausometro={aplausometro}
           duracionEscuchaSegundos={duracionEscuchaSegundos}
@@ -95,14 +95,11 @@ export default function App() {
         <Inicio
           onVerCandidatos={() => setVista("lista")}
           onEmpezar={() => {
+            setResultados({});
             setIndice(0);
             setVista("aplausometro");
           }}
         />
-
-        <button onClick={() => setVista("aplausometro")}>
-          Abrir aplausómetro
-        </button>
       </>
     );
   }
@@ -110,15 +107,25 @@ export default function App() {
   if (cargando) return <p>Cargando...</p>;
   if (error) return <p>{error}</p>;
 
-  // Pasa al siguiente candidato; al final vuelve al primero
+  // Avanza solo si el candidato actual tiene resultado.
+  // Después del último, abre la vista de resultados.
   const siguiente = () => {
-    if (ocupado || candidatos.length === 0) {
+
+    const candidatoActual = candidatos[indice];
+
+    if (ocupado ||
+      !candidatoActual ||
+      resultados[candidatoActual.id] === undefined
+    ) {
       return;
     }
 
-    setIndice((indiceAnterior) => (
-      (indiceAnterior + 1) % candidatos.length
-    ));
+    if (indice === candidatos.length - 1) {
+      setVista("resultados");
+      return;
+    }
+
+    setIndice((indiceAnterior) => indiceAnterior + 1);
   };
 
   return (
@@ -166,12 +173,17 @@ export default function App() {
           Lista vacía
         </button>
 
-        {vista === "propuesta" && candidatos.length > 0 && (
+        {vista === "propuesta" && candidatos[indice] && (
           <button
             onClick={siguiente}
-            disabled={ocupado}
+            disabled={
+              ocupado ||
+              resultados[candidatos[indice].id] === undefined
+            }
           >
-            Siguiente ({indice + 1}/{candidatos.length})
+            {indice === candidatos.length - 1
+              ? "Ver resultados"
+              : `Siguiente (${indice + 1}/${candidatos.length})`}
           </button>
         )}
       </nav>
@@ -195,6 +207,25 @@ export default function App() {
 
       {vista === "vacia" && (
         <ListaCandidatos candidatos={[]} />
+      )}
+      {vista === "resultados" && (
+        <section>
+          <h2>Resultados de la votación</h2>
+
+          <ul>
+            {candidatos
+              .filter((candidato) => resultados[candidato.id] !== undefined)
+              .map((candidato) => (
+                <li key={candidato.id}>
+                  <strong>{candidato.nombre}</strong>
+                  {" — "}
+                  {candidato.partido}
+                  {": "}
+                  {resultados[candidato.id].toFixed(4)} RMS
+                </li>
+              ))}
+          </ul>
+        </section>
       )}
     </main>
   );
