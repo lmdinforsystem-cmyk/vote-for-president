@@ -1,122 +1,36 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { useCandidatos } from "./hooks/useCandidatos";
+import ListaCandidatos from "./components/ListaCandidatos/ListaCandidatos";
+import Propuesta from "./components/Propuesta/Propuesta";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const { candidatos, cargando, error } = useCandidatos();
+  const [vista, setVista] = useState("lista");
+  const [indice, setIndice] = useState(0);
+
+  if (cargando) return <p>Cargando...</p>;
+  if (error) return <p>{error}</p>;
+
+  // Pasa al siguiente candidato; al final vuelve al primero
+  const siguiente = () => setIndice((indice + 1) % candidatos.length);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main>
+      {/* Botones para cambiar de vista */}
+      <nav style={{ display: "flex", gap: "0.5rem", padding: "1rem", flexWrap: "wrap" }}>
+        <button onClick={() => setVista("lista")}>Lista</button>
+        <button onClick={() => setVista("propuesta")}>Propuesta</button>
+        <button onClick={() => setVista("vacia")}>Lista vacía</button>
+        {vista === "propuesta" && (
+          <button onClick={siguiente}>
+            Siguiente ({indice + 1}/{candidatos.length})
+          </button>
+        )}
+      </nav>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {vista === "lista" && <ListaCandidatos candidatos={candidatos} />}
+      {vista === "propuesta" && <Propuesta candidato={candidatos[indice]} />}
+      {vista === "vacia" && <ListaCandidatos candidatos={[]} />}
+    </main>
+  );
 }
-
-export default App
