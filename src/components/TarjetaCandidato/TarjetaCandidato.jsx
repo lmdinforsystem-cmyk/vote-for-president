@@ -17,6 +17,7 @@ export default function TarjetaCandidato({ candidato, destacado = false }) {
 
 const [fotoFallida, setFotoFallida] = useState(null);
 
+
 //Mostramos foto solo si existe y no ha fallado
 const mostrarFoto = candidato.foto && fotoFallida !== candidato.foto;
 
