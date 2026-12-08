@@ -1,16 +1,53 @@
-# React + Vite
+<p align="center">
+  <img src="public/favicon.svg" alt="Logo del Aplausómetro" width="80" />
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<h1 align="center">Aplausómetro: La elección del presidente</h1>
 
-Currently, two official plugins are available:
+Aplicación web en React para elegir, en tono de humor, al presidente de la clase.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Cada compañero se presenta como candidato con su partido, su eslogan y su propuesta. Durante la votación, la app muestra a cada candidato y **escucha por el micrófono los aplausos del público**: cuanto más fuerte aplaude la sala, más puntos recibe. Al final se muestra el podio con el ganador.
 
-## React Compiler
+## Cómo funciona
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Se muestran todos los candidatos. Al pulsar una foto se ve su propuesta.
+2. La app mide unos segundos el ruido de la sala para que solo cuenten los aplausos.
+3. Cada candidato se presenta en pantalla y el público aplaude durante una cuenta atrás.
+4. La puntuación de cada uno se guarda en la API.
+5. Cuando han pasado todos, se proclama al nuevo presidente.
 
-## Expanding the ESLint configuration
+## Tecnologías
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React + Vite**
+- **json-server**: API REST propia con los datos de los candidatos y los resultados (`db.json`)
+- **Web Audio API**: para escuchar y medir los aplausos con el micrófono
+- **localStorage**: guarda la partida en curso, la configuración y el historial de ganadores
+
+## Instalación
+
+```bash
+git clone https://github.com/lmdinforsystem-cmyk/vote-for-president.git
+cd vote-for-president
+npm install
+```
+
+## Ejecución
+
+Hacen falta dos terminales:
+
+```bash
+npm run api   # API en http://localhost:3001
+npm run dev   # App en http://localhost:5173
+```
+
+El navegador pedirá permiso para usar el micrófono.
+
+## Equipo
+
+- Leticia Medina
+- Cecilia Ramos
+- Jon Mikel Arias
+
+---
+
+Proyecto grupal del bootcamp, diciembre de 2026.
