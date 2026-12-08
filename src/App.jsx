@@ -1,12 +1,31 @@
+
 import { useState } from "react";
 import { useCandidatos } from "./hooks/useCandidatos";
+
+import Header from "./components/Header/Header";
+import Inicio from "./components/Inicio/Inicio";
 import ListaCandidatos from "./components/ListaCandidatos/ListaCandidatos";
 import Propuesta from "./components/Propuesta/Propuesta";
 
 export default function App() {
   const { candidatos, cargando, error } = useCandidatos();
-  const [vista, setVista] = useState("lista");
+  const [vista, setVista] = useState("inicio");
   const [indice, setIndice] = useState(0);
+
+
+  //  Pantalla de inicio
+  if (vista === "inicio") {
+    return (
+      <>
+        <Header />
+        <Inicio
+          onVerCandidatos={() => setVista("lista")}
+          onEmpezar={() => setVista("propuesta")}
+        />
+      </>
+    );
+  }
+
 
   if (cargando) return <p>Cargando...</p>;
   if (error) return <p>{error}</p>;
@@ -34,3 +53,7 @@ export default function App() {
     </main>
   );
 }
+
+
+
+
