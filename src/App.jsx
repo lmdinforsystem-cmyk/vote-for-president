@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useCandidatos } from "./hooks/useCandidatos";
+import { Aplausometro } from "./aplausometro/components/Aplausometro/Aplausometro.jsx";
 
 import Header from "./components/Header/Header";
 import Inicio from "./components/Inicio/Inicio";
@@ -12,6 +13,16 @@ export default function App() {
   const [vista, setVista] = useState("inicio");
   const [indice, setIndice] = useState(0);
 
+  if (vista === "aplausometro") {
+    return (
+      <main>
+        <button onClick={() => setVista("inicio")}>
+          Volver al inicio
+        </button>
+        <Aplausometro />
+      </main>
+    );
+  }
 
   //  Pantalla de inicio
   if (vista === "inicio") {
@@ -22,6 +33,9 @@ export default function App() {
           onVerCandidatos={() => setVista("lista")}
           onEmpezar={() => setVista("propuesta")}
         />
+        <button onClick={() => setVista("aplausometro")}>
+          Abrir aplausómetro
+        </button>
       </>
     );
   }

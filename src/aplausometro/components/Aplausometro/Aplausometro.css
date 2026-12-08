@@ -1,0 +1,283 @@
+.aplausometro,
+.aplausometro * {
+    box-sizing: border-box;
+}
+
+.aplausometro {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    background: #f3f6fa;
+    color: #17243b;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    text-align: left;
+    color-scheme: light;
+}
+
+.aplausometro__cabecera {
+    margin-bottom: 28px;
+}
+
+.aplausometro__cabecera h2 {
+    margin: 0;
+    color: #17243b;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+}
+
+.aplausometro__cabecera p {
+    margin: 10px 0 0;
+    color: #526078;
+}
+
+.aplausometro__columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.aplausometro__panel,
+.aplausometro__instrucciones {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #dce3ed;
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+.aplausometro__estado {
+    padding: 12px 18px;
+    border: 1px solid #cbd9ed;
+    border-radius: 12px;
+    background: #edf3fc;
+    color: #284b7b;
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.aplausometro__estado--activo {
+    border-color: #9bd5bb;
+    background: #e6f6ed;
+    color: #17613e;
+}
+
+.aplausometro__temporizador {
+    min-height: 48px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.aplausometro__temporizador p {
+    margin: 0;
+    color: #334560;
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.aplausometro__medidor {
+    color: #17243b;
+    text-align: center;
+}
+
+.aplausometro__medidor svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.aplausometro__resultado {
+    margin: 20px 0 28px;
+    padding: 22px 16px;
+    border: 1px solid #b8d1f6;
+    border-radius: 16px;
+    background: #edf4ff;
+    text-align: center;
+}
+
+.aplausometro__resultado h3 {
+    margin: 0;
+    color: #375379;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.aplausometro__valor {
+    margin: 4px 0;
+    color: #174ca2;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 850;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.aplausometro__unidad {
+    margin: 6px 0 0;
+    color: #526078;
+    font-size: 0.85rem;
+}
+
+.aplausometro__acciones,
+.aplausometro__parametros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.aplausometro__parametros {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.aplausometro button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.aplausometro .aplausometro__boton-principal {
+    border-color: #245cbb;
+    background: #245cbb;
+    color: #ffffff;
+}
+
+.aplausometro .aplausometro__boton-secundario {
+    border-color: #b6c4d6;
+    background: #f1f5f9;
+    color: #253b58;
+}
+
+.aplausometro button:not(:disabled):hover {
+    filter: brightness(0.95);
+}
+
+.aplausometro__parametros label {
+    display: block;
+    margin-bottom: 8px;
+    color: #253b58;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.aplausometro input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #aebdd0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #17243b;
+    font: inherit;
+}
+
+.aplausometro__ayuda {
+    margin: 9px 0 0;
+    color: #58677c;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.aplausometro button:disabled,
+.aplausometro input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.aplausometro :is(button, input):focus-visible {
+    outline: 3px solid #73a4ed;
+    outline-offset: 3px;
+}
+
+.aplausometro__instrucciones h3 {
+    margin: 0 0 16px;
+    color: #17243b;
+    font-size: 1.1rem;
+}
+
+.aplausometro__instrucciones ol {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.aplausometro__instrucciones li {
+    padding-left: 4px;
+}
+
+.aplausometro__instrucciones li + li {
+    margin-top: 20px;
+}
+
+.aplausometro__instrucciones li::marker {
+    color: #245cbb;
+    font-weight: 800;
+}
+
+.aplausometro__instrucciones li p {
+    margin: 5px 0 0;
+    color: #526078;
+    font-size: 0.9rem;
+}
+
+.aplausometro__explicacion {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.aplausometro__explicacion p,
+.aplausometro__nota {
+    color: #526078;
+    font-size: 0.85rem;
+}
+
+.aplausometro__nota {
+    margin-bottom: 0;
+}
+
+.aplausometro__error {
+    margin: 22px 0 0;
+    padding: 12px 16px;
+    border: 1px solid #efb6b6;
+    border-radius: 10px;
+    background: #fff1f1;
+    color: #a12626;
+}
+
+@media (max-width: 800px) {
+    .aplausometro__columnas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .aplausometro {
+        padding: 20px 12px;
+    }
+
+    .aplausometro__panel,
+    .aplausometro__instrucciones {
+        padding: 20px 16px;
+    }
+
+    .aplausometro__acciones,
+    .aplausometro__parametros {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aplausometro__medidor svg g {
+        transition: none !important;
+    }
+}
