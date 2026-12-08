@@ -1,0 +1,487 @@
+/* VARIABLES GENERALES */
+
+:root {
+    /* Colores */
+    --azul-claro: #19e4ff;
+    --azul-electrico: #2478ef;
+    --azul-medio: #182ab9;
+    --azul-oscuro: #0a0c78;
+
+    --amarillo: #ffeb00;
+    --amarillo-claro: #fff477;
+    --amarillo-oscuro: #f7a600;
+
+    --rojo: #e51d2a;
+    --rojo-claro: #ff6051;
+    --rojo-oscuro: #ae0715;
+
+    --blanco: #ffffff;
+    --negro: #111111;
+
+    /* Tipografías */
+    --fuente-general: Arial, Helvetica, sans-serif;
+    --fuente-titulos: Impact, "Arial Black", sans-serif;
+
+    /* Bordes y sombras */
+    --borde-general: 3px solid var(--negro);
+    --borde-tarjetas: 5px solid var(--blanco);
+
+    --sombra-general: 5px 5px 0 var(--negro);
+    --sombra-tarjetas: 8px 8px 0 #080b50;
+
+    /* Espaciado */
+    --espacio-general: 25px;
+    --margen-lateral: 40px;
+}
+
+
+/* PANTALLA COMPLETA */
+
+body:has(.inicio) {
+    margin: 0;
+    display: block;
+    min-height: 100vh;
+    background-color: var(--azul-oscuro);
+}
+
+#root:has(.inicio) {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    background: radial-gradient(
+        ellipse at top,
+        var(--azul-electrico),
+        var(--azul-medio) 50%,
+        var(--azul-oscuro)
+    );
+}
+
+#root:has(.inicio) > div:has(.inicio) {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+
+
+/* TITULAR PRINCIPAL */
+
+body:has(.inicio) h1 {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(40px, 6vw, 85px);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+
+    color: var(--amarillo);
+    text-shadow: 4px 4px 0 var(--negro);
+
+    margin: 30px auto;
+    line-height: 1.05;
+}
+
+
+/* ESTRUCTURA PRINCIPAL */
+
+.inicio {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+
+    margin: 0;
+    padding: 25px var(--margen-lateral);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-general);
+
+    font-family: var(--fuente-general);
+}
+
+.inicio * {
+    box-sizing: border-box;
+}
+
+
+/* AVISO ELECTORAL */
+
+.aviso-electoral {
+    display: flex;
+    align-items: center;
+
+    background-color: var(--amarillo);
+    border: var(--borde-general);
+    box-shadow: var(--sombra-general);
+
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--negro);
+}
+
+.aviso-etiqueta {
+    padding: 15px 20px;
+    margin-right: 20px;
+
+    background-color: var(--rojo);
+    color: var(--blanco);
+
+    font-weight: 900;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+
+/* DISTRIBUCIÓN DE LAS TARJETAS */
+
+.accesos-electorales {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    flex: 1;
+}
+
+
+/* TARJETAS PRINCIPALES */
+
+.tarjeta-inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    min-height: 380px;
+    padding: 30px;
+
+    background: linear-gradient(
+        160deg,
+        var(--azul-claro),
+        #168fe6 55%,
+        #1655d2
+    );
+
+    border: var(--borde-tarjetas);
+    border-radius: 0;
+    box-shadow: var(--sombra-tarjetas);
+
+    color: var(--blanco);
+    font-family: var(--fuente-general);
+    text-align: center;
+
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tarjeta-inicio:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 11px 11px 0 #080b50;
+}
+
+.tarjeta-inicio:active {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 #080b50;
+}
+
+.tarjeta-inicio:focus-visible {
+    outline: 4px solid var(--amarillo);
+    outline-offset: 5px;
+}
+
+
+/* ICONOS */
+
+.tarjeta-icono {
+    font-size: 75px;
+    filter: drop-shadow(4px 4px 0 #0005);
+}
+
+
+/* ETIQUETAS */
+
+.tarjeta-etiqueta {
+    align-self: stretch;
+
+    background-color: var(--negro);
+    color: var(--amarillo);
+
+    padding: 10px 15px;
+
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+
+/* TÍTULOS DE LAS TARJETAS */
+
+.tarjeta-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+
+    color: var(--blanco);
+    text-shadow: 3px 3px 0 var(--negro);
+}
+
+
+/* DESCRIPCIONES */
+
+.tarjeta-descripcion {
+    color: var(--blanco);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-shadow: 1px 1px 0 #222;
+}
+
+
+/* BOTONES ELECTORALES */
+
+.boton-electoral {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding: 18px 10px;
+
+    background: linear-gradient(
+        to bottom,
+        #fff98c,
+        var(--amarillo) 45%,
+        #f4bc00
+    );
+
+    border: var(--borde-general);
+    box-shadow: var(--sombra-general);
+
+    color: var(--negro);
+    font-family: var(--fuente-titulos);
+    font-size: 21px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.tarjeta-inicio:hover .boton-electoral {
+    background: var(--blanco);
+    color: var(--rojo);
+    text-shadow: none;
+}
+
+
+/* TARJETA DE VOTACIÓN */
+
+.tarjeta-votacion {
+    background: linear-gradient(
+        150deg,
+        var(--amarillo-claro),
+        var(--amarillo) 50%,
+        var(--amarillo-oscuro)
+    );
+}
+
+.tarjeta-votacion .tarjeta-icono {
+    transform: rotate(-5deg);
+}
+
+.tarjeta-votacion .tarjeta-etiqueta {
+    background-color: var(--rojo);
+    color: var(--blanco);
+}
+
+.tarjeta-votacion .tarjeta-titulo {
+    color: var(--rojo);
+
+    text-shadow:
+        2px 2px 0 var(--blanco),
+        4px 4px 0 var(--negro);
+}
+
+.tarjeta-votacion .tarjeta-descripcion {
+    color: var(--negro);
+    text-shadow: none;
+}
+
+
+/* BOTÓN VOTAR */
+
+.boton-votar {
+    background: linear-gradient(
+        to bottom,
+        var(--rojo-claro),
+        var(--rojo) 50%,
+        var(--rojo-oscuro)
+    );
+
+    color: var(--amarillo);
+    font-size: 32px;
+    font-style: italic;
+    text-shadow: 2px 2px 0 var(--negro);
+}
+
+
+/* MARQUESINA DE NOTICIAS */
+
+.late-news {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+
+    background-color: var(--azul-oscuro);
+    border: 3px solid var(--blanco);
+    box-shadow: var(--sombra-tarjetas);
+}
+
+.late-news-titulo {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+
+    background-color: var(--rojo);
+    color: var(--blanco);
+
+    font-size: 17px;
+    font-weight: 900;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.late-news-contenedor {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-width: 0;
+    flex: 1;
+}
+
+.late-news-texto {
+    white-space: nowrap;
+    padding-left: 100%;
+
+    color: var(--amarillo);
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+
+    animation: noticias 35s linear infinite;
+}
+
+
+/* ANIMACIÓN DE NOTICIAS */
+
+@keyframes noticias {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.late-news:hover .late-news-texto {
+    animation-play-state: paused;
+}
+
+
+/* OCULTAR RETRANSMISIÓN */
+
+.retransmision {
+    display: none;
+}
+
+
+/* PIE DE PÁGINA */
+
+.pie-electoral {
+    margin-top: auto;
+    padding: 20px;
+
+    border-top: 2px solid #ffffff50;
+
+    text-align: center;
+    color: var(--blanco);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    :root {
+        --margen-lateral: 15px;
+        --espacio-general: 20px;
+    }
+
+    body:has(.inicio) header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 10px;
+    }
+
+    body:has(.inicio) header > :first-child,
+    body:has(.inicio) header > :nth-child(2) {
+        grid-column: 1;
+        justify-self: center;
+    }
+
+    .accesos-electorales {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tarjeta-inicio {
+        min-height: 360px;
+        padding: 25px;
+    }
+
+    .aviso-electoral {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .tarjeta-titulo {
+        font-size: 32px;
+    }
+
+    .boton-votar {
+        font-size: 26px;
+    }
+
+    .late-news-titulo {
+        font-size: 13px;
+        padding: 12px;
+    }
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    .late-news-texto {
+        animation: none;
+        padding-left: 15px;
+    }
+
+    .tarjeta-inicio {
+        transition: none;
+    }
+}
