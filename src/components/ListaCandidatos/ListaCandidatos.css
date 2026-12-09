@@ -1,58 +1,95 @@
 /* Base: móvil, dos columnas */
 .lista-candidatos {
-  padding: 1rem;
+  padding: 1.5rem 1rem;
+  font-family: var(--fuente-general, Arial, Helvetica, sans-serif);
 }
 
+/* Titular como el del inicio */
 .lista-titulo {
+  margin: 0 0 1.5rem;
+  font-family: var(--fuente-titulos, Impact, "Arial Black", sans-serif);
+  font-size: clamp(1.8rem, 7vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
   text-align: center;
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
+  color: var(--amarillo, #ffeb00);
+  text-shadow: 4px 4px 0 var(--negro, #111);
 }
 
 .lista-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
 }
 
+/* Aviso amarillo, como el aviso electoral */
 .lista-vacia {
+  padding: 1rem 1.25rem;
+  background: var(--amarillo, #ffeb00);
+  border: var(--borde-general, 3px solid #111);
+  box-shadow: var(--sombra-general, 5px 5px 0 #111);
+  color: var(--negro, #111);
+  font-weight: 800;
   text-align: center;
-  font-style: italic;
 }
 
-/* Botón para volver a la lista */
+/* Botón volver, como los botones electorales */
 .lista-volver {
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.8rem 1.2rem;
+  background: linear-gradient(to bottom, #fff98c, var(--amarillo, #ffeb00) 45%, #f4bc00);
+  border: var(--borde-general, 3px solid #111);
+  box-shadow: var(--sombra-general, 5px 5px 0 #111);
+  color: var(--negro, #111);
+  font-family: var(--fuente-titulos, Impact, sans-serif);
+  font-size: 1.1rem;
+  text-transform: uppercase;
   cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-/* Tablet y portátil: tantas columnas como quepan */
+.lista-volver:hover {
+  background: var(--blanco, #fff);
+  color: var(--rojo, #e51d2a);
+}
+
+.lista-volver:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--negro, #111);
+}
+
+.lista-volver:focus-visible {
+  outline: 4px solid var(--amarillo, #ffeb00);
+  outline-offset: 4px;
+}
+
+/* Tablet y portátil */
 @media (min-width: 768px) {
   .lista-candidatos {
-    padding: 2rem;
+    padding: 2rem var(--margen-lateral, 40px);
   }
 
   .lista-titulo {
-    font-size: 1.8rem;
     margin-bottom: 2rem;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
   }
 
   .lista-grid {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.5rem;
+    gap: 30px;
   }
 }
 
-/* Proyector: columnas más anchas */
+/* Proyector */
 @media (min-width: 1600px) {
   .lista-titulo {
-    font-size: 2.5rem;
+    font-size: 4.5rem;
   }
 
   .lista-grid {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 2rem;
+    gap: 2.5rem;
   }
 }
