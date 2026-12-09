@@ -1,41 +1,22 @@
+import TarjetaCandidato from "../TarjetaCandidato/TarjetaCandidato";
 import "./podio.css";
 
-function podio({ ganador, puntuacion, onVolverInicio }) {
-    return (
-        <section className="podio">
+// Props: ganador (candidato), puntuacion (número) y onVolverInicio (función)
+function Podio({ ganador, puntuacion, onVolverInicio }) {
+  return (
+    <section className="podio">
+      <span className="podio-etiqueta">RESULTADOS ELECTORALES</span>
 
-            <span className="podio-etiqueta">
-                RESULTADOS ELECTORALES
-            </span>
+      {/* Foto o iniciales, nombre y partido */}
+      <TarjetaCandidato candidato={ganador} destacado />
 
-          
-            <img
-                className="podio-imagen"
-                src={ganador.image}
-                alt={ganador.name}
-            />
+      <p className="podio-puntuacion">Puntuación: {puntuacion}</p>
 
-            <h3 className="podio-nombre">
-                {ganador.name}
-            </h3>
-
-            <p className="podio-partido">
-                {ganador.party}
-            </p>
-
-            <p className="podio-puntuacion">
-                Puntuación: {puntuacion}
-            </p>
-
-            <button
-                className="podio-boton"
-                onClick={onVolverInicio}
-            >
-                VOLVER AL INICIO
-            </button>
-
-        </section>
-    );
+      <button className="podio-boton" onClick={onVolverInicio}>
+        VOLVER AL INICIO
+      </button>
+    </section>
+  );
 }
 
-export default podio;
+export default Podio;
