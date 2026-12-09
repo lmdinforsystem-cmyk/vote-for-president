@@ -82,67 +82,73 @@ body:has(.podio) {
 }
 
 
-/* TITULAR PRINCIPAL */
+/* TARJETA DEL GANADOR */
 
-.podio-titulo {
-    margin: 0;
+.podio .tarjeta-candidato.destacado {
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+    padding: 20px;
+    gap: 15px;
 
-    font-family: var(--fuente-titulos);
-    font-size: clamp(40px, 7vw, 90px);
-    font-weight: 900;
-    font-style: italic;
-    line-height: 1.05;
+    background-color: var(--azul-oscuro);
+    border: 5px solid var(--amarillo);
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--negro);
 
-    color: var(--amarillo);
-
-    text-shadow:
-        3px 3px 0 var(--rojo),
-        6px 6px 0 var(--negro);
+    transform: none;
 }
 
 
-/* FOTOGRAFÍA DEL GANADOR */
+/* FOTOGRAFÍA O INICIALES */
 
-.podio-imagen {
-    width: clamp(190px, 25vw, 300px);
+.podio .tarjeta-foto,
+.podio .tarjeta-iniciales {
+    width: 100%;
     aspect-ratio: 1 / 1;
+    border-radius: 0;
+}
+
+.podio .tarjeta-foto {
     object-fit: cover;
+    object-position: top;
+}
 
-    background-color: var(--blanco);
-    border: 8px solid var(--amarillo);
+.podio .tarjeta-iniciales {
+    background-color: var(--amarillo);
+    color: var(--negro);
 
-    box-shadow:
-        0 0 0 4px var(--negro),
-        10px 10px 0 var(--negro);
-
-    transform: rotate(-2deg);
+    font-family: var(--fuente-titulos);
+    font-size: 85px;
 }
 
 
-/* NOMBRE DEL PRESIDENTE */
+/* NOMBRE DEL GANADOR */
 
-.podio-nombre {
+.podio .tarjeta-nombre {
     margin: 0;
 
     font-family: var(--fuente-titulos);
-    font-size: clamp(35px, 5vw, 65px);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
     text-transform: uppercase;
+    line-height: 1.1;
 
     color: var(--blanco);
-    text-shadow: 4px 4px 0 var(--negro);
+    text-shadow: 3px 3px 0 var(--negro);
 }
 
 
 /* PARTIDO POLÍTICO */
 
-.podio-partido {
+.podio .tarjeta-partido {
     margin: 0;
 
     color: var(--amarillo);
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 
@@ -169,6 +175,8 @@ body:has(.podio) {
 .podio-boton {
     width: 100%;
     max-width: 400px;
+    box-sizing: border-box;
+
     margin-top: 15px;
     padding: 18px 25px;
 
@@ -196,6 +204,7 @@ body:has(.podio) {
     background: var(--amarillo);
     color: var(--rojo);
     text-shadow: none;
+
     transform: translate(-3px, -3px);
 }
 
@@ -212,25 +221,27 @@ body:has(.podio) {
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
+
     .podio {
         padding: 30px 20px;
         gap: 15px;
     }
 
-    .podio-titulo {
-        font-size: 45px;
+    .podio .tarjeta-candidato.destacado {
+        max-width: 260px;
+        padding: 15px;
     }
 
-    .podio-imagen {
-        width: 200px;
+    .podio .tarjeta-nombre {
+        font-size: 30px;
     }
 
-    .podio-nombre {
-        font-size: 38px;
-    }
-
-    .podio-partido {
+    .podio .tarjeta-partido {
         font-size: 16px;
+    }
+
+    .podio .tarjeta-iniciales {
+        font-size: 65px;
     }
 
     .podio-puntuacion {
@@ -246,7 +257,9 @@ body:has(.podio) {
 /* ACCESIBILIDAD */
 
 @media (prefers-reduced-motion: reduce) {
-    .podio-boton {
+
+    .podio-boton,
+    .podio .tarjeta-candidato {
         transition: none;
     }
 }
