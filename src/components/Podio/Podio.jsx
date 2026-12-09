@@ -1,5 +1,5 @@
 import TarjetaCandidato from "../TarjetaCandidato/TarjetaCandidato";
-import "./podio.css";
+import "./Podio.css";
 
 // Props: ganador (candidato), puntuacion (número) y onVolverInicio (función)
 function Podio({ ganador, puntuacion, onVolverInicio }) {
